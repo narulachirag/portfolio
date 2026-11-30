@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Paintings by Chirag Narula. He sees life as absurd and paints it that way, with humour and without romanticism or irony.">
+<meta name="description" content="Paintings by Chirag Narula, born 1988, New Delhi.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nothingnormal.xyz/">
 <meta property="og:title" content="Chirag Narula Paintings">
-<meta property="og:description" content="He sees life as absurd and paints it that way, with humour and without romanticism or irony.">
+<meta property="og:description" content="Paintings by Chirag Narula, born 1988, New Delhi.">
 <meta property="og:image" content="https://nothingnormal.xyz/img/bighead.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>Chirag Narula Paintings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Inter:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap">
 <style>
 /* Base reset */
 *, *::before, *::after { box-sizing: border-box; }
@@ -20,138 +20,79 @@ html { color-scheme: light; }
 body { margin: 0; }
 img { max-width: 100%; }
 
-/* Layout: one long scroll. Each painting sits large on the left and slides in; name, medium and year sit small at its bottom-right. */
+/* A plain gallery page: one typeface, white space between works, and a small wall label beside each painting. */
 :root {
   --bg: #ffffff;
   --fg: #16181d;
-  --muted: #5e6470;
-  --line: #dde0e6;
+  --muted: #6a707b;
   --accent: #2b3fd6;
-  --shadow: rgba(20, 24, 40, 0.35);
-  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --body: "Inter", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121418; --fg: #eceef2; --muted: #9aa1ad; --line: #2a2e36; --accent: #8c9bff; --shadow: rgba(0, 0, 0, 0.6);
+    --bg: #121418; --fg: #eceef2; --muted: #9aa1ad; --accent: #8c9bff;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121418; --fg: #eceef2; --muted: #9aa1ad; --line: #2a2e36; --accent: #8c9bff; --shadow: rgba(0, 0, 0, 0.6);
+  --bg: #121418; --fg: #eceef2; --muted: #9aa1ad; --accent: #8c9bff;
   color-scheme: dark;
 }
 
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
 .wrap {
-  max-width: 1180px; margin: 0 auto;
-  padding-block: 40px 64px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 1040px; margin: 0 auto;
+  padding-block: clamp(40px, 8vh, 80px) 64px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
 
-.intro { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-.intro { display: grid; gap: 10px; padding-bottom: 40px; }
-.intro h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.01em; }
-.intro p { margin: 0; max-width: 56ch; font-size: 0.95rem; color: var(--fg); }
-.intro p.count { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
-.intro-text { display: grid; gap: 10px; min-width: 0; }
+.intro { font-size: 0.8rem; line-height: 1.6; }
+.intro h1 { font-size: 0.95rem; font-weight: 500; line-height: 1.3; margin: 0 0 6px; }
+.intro p { margin: 0; color: var(--muted); }
 
+/* Each work: the painting, then its label close to its bottom-right corner */
 .row {
-  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px);
-  align-items: end; padding-block: clamp(48px, 10vh, 110px);
-  border-bottom: 1px solid var(--line);
+  display: flex; align-items: flex-end; gap: clamp(20px, 3vw, 32px);
+  margin-top: clamp(88px, 16vh, 160px);
 }
-.row:last-of-type { border-bottom: 0; }
+/* Width is capped against the viewport (not a percentage) so the painting's box hugs the image and the label sits right beside it */
+.art { flex: none; min-width: 0; }
+.art img { display: block; width: auto; height: auto; max-width: min(640px, calc(100vw - 300px)); max-height: 60vh; }
 
-.art img {
-  display: block; width: auto; height: auto; max-width: min(100%, 640px); max-height: 60vh;
-  box-shadow: 0 24px 48px -28px var(--shadow);
-}
-
-/* Two views of one painting: daylight, and the lamp-lit photo layered on top */
+/* Fungus: the daylight photo, with the lamp-lit photo layered on top */
 .swap { position: relative; width: fit-content; max-width: 100%; }
 .lamp-view { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
-.lamp-view img { width: 100%; height: 100%; max-height: none; object-fit: cover; box-shadow: none; }
+.lamp-view img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
 .swap.is-lamp .lamp-view { opacity: 1; }
-[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .lamp-view { transition: none; } }
 
-/* Small buttons under a painting: lamp view, frame preview */
-.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.tool-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 8px 4px 6px; border: 1px solid var(--line); border-radius: 999px;
-  background: transparent; color: var(--muted); font: inherit; font-size: 0.66rem; cursor: pointer;
-}
-.tool-btn:hover { color: var(--fg); border-color: var(--muted); }
-.tool-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tool-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
-
-/* Frame preview: a thin walnut floater frame with a small shadow gap around the canvas */
-:root { --frame: #4e301b; --frame-gap: #120d09; --wood-light: #74492b; --wood-mid: #4e301b; --wood-dark: #3a2213; }
-.frame {
-  display: block; width: fit-content; max-width: 100%; box-sizing: border-box;
-  border: 0 solid var(--frame); padding: 0;
-  transition: border-width .35s ease, padding .35s ease, background-color .35s ease;
-}
-.art.is-framed .frame {
-  /* Wood shows for the padding minus the 3px shadow gap: about 6 to 9px */
-  padding: clamp(9px, 1.1vw, 12px);
-  background:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px, rgba(255, 255, 255, 0.05) 3px 4px, transparent 4px 7px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 11px),
-    linear-gradient(135deg, var(--wood-light), var(--wood-mid) 50%, var(--wood-dark));
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(0, 0, 0, 0.35),
-    0 14px 24px -10px rgba(0, 0, 0, 0.45),
-    0 2px 4px rgba(0, 0, 0, 0.2);
-}
-.art.is-framed .frame img { max-height: calc(60vh - 24px - 2 * var(--wall-pad)); box-shadow: none; }
-
-/* Wall behind a framed painting: warm plaster, a soft light from above. Stays light in dark mode, like a real wall. */
-:root { --wall-top: #f3eee6; --wall-bottom: #e2dbcf; --wall-pad: clamp(22px, 5vw, 60px); }
-.wall { position: relative; width: fit-content; max-width: 100%; box-sizing: border-box; padding: 0; transition: padding .35s ease; }
-.wall::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity .35s ease;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255, 252, 245, 0.85), transparent 72%),
-    linear-gradient(to bottom, var(--wall-top), var(--wall-bottom));
-}
-.wall > * { position: relative; z-index: 1; }
-.art.is-framed .wall { padding: var(--wall-pad); }
-.art.is-framed .wall::before { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .wall, .wall::before { transition: none; } }
-.art.is-framed .frame > img, .art.is-framed .frame > .swap { box-shadow: 0 0 0 3px var(--frame-gap); }
-@media (prefers-reduced-motion: reduce) { .lamp-view, .frame { transition: none; } }
-
-.text { font-size: 0.72rem; line-height: 1.55; min-width: 0; }
-h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-height: 1.2; margin: 0 0 4px; text-wrap: balance; }
-.text p { margin: 0; max-width: 38ch; color: var(--muted); font-variant-numeric: tabular-nums; }
+.text { flex: 0 0 220px; font-size: 0.72rem; line-height: 1.55; min-width: 0; }
+h2 { font-size: 0.78rem; font-weight: 500; line-height: 1.35; margin: 0 0 4px; text-wrap: balance; }
+.text p { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .text p.story { margin-top: 12px; }
+
+/* The one interactive bit: a plain text link that switches Fungus to lamp light */
+.text-link {
+  display: inline; margin-top: 10px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.text-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.text p.link-line { margin-top: 10px; }
+
 /* Red dot: the gallery mark for a painting that is no longer available */
 .text p.sold { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: #c8102e; flex: none; }
-.contact { padding-block: 56px 8px; border-top: 1px solid var(--line); font-size: 0.72rem; line-height: 1.6; color: var(--muted); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #c8102e; flex: none; }
+
+.contact { margin-top: clamp(96px, 18vh, 180px); font-size: 0.72rem; line-height: 1.6; color: var(--muted); }
 .contact p { margin: 0; }
 .contact a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
-/* Paintings slide in from the left as they enter the viewport (browsers without scroll timelines just show them). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .art img { animation: slide-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    @keyframes slide-in { from { transform: translateX(-14%); opacity: 0.25; } to { transform: none; opacity: 1; } }
-    /* On phones there is no room to slide in from the side, so paintings rise gently into place instead */
-    @keyframes rise-in { from { transform: translateY(32px); opacity: 0.25; } to { transform: none; opacity: 1; } }
-    @media (max-width: 720px) { .art img { animation-name: rise-in; } }
-  }
-}
-
 @media (max-width: 720px) {
-  .row { grid-template-columns: 1fr; gap: 14px; }
-  .art img { max-height: 62vh; max-width: 88%; }
+  .row { flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 72px; }
+  .text { flex: none; max-width: 38ch; }
+  .art { max-width: 100%; }
+  .art img { max-height: 62vh; max-width: 100%; }
 }
 </style>
 </head>
@@ -159,10 +100,8 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
 
 <div class="wrap">
   <header class="intro">
-    <div class="intro-text">
     <h1>Chirag Narula</h1>
-    <p>Chirag studied design at NID, India. He sees life as absurd and paints it that way, with humour and without romanticism or irony.</p>
-    </div>
+    <p>Born 1988, New Delhi.<br>Studied design at the National Institute of Design (NID), India.</p>
   </header>
 
   <section class="row">
@@ -171,13 +110,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
   </section>
 
   <section class="row">
-    <div class="art"><img src="img/circles.jpg" width="650" height="780" alt="Stacked yellow and red circles above a textured silver half-moon on a dark ground.">
-      <img class="afar-view" id="meditate-afar" src="img/meditate-wall.jpg" width="1040" height="1280" alt="Meditate hanging on a pale wall under a small wall lamp, seen from across the room." hidden>
-      <div class="tools"><button class="tool-btn afar-btn" type="button" aria-pressed="false" aria-controls="meditate-afar">
-        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="1" y="1" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><rect x="5.5" y="5" width="5" height="6" fill="currentColor"/></svg>
-        <span>See it on the wall</span>
-      </button></div>
-    </div>
+    <div class="art"><img src="img/circles.jpg" width="650" height="780" alt="Stacked yellow and red circles above a textured silver half-moon on a dark ground."></div>
     <div class="text"><h2>Meditate</h2><p>Acrylic, oil and aluminium foil on canvas</p><p>36 × 30 in</p><p>2026</p></div>
   </section>
 
@@ -197,14 +130,11 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
         <img src="img/head.jpg" width="1582" height="1600" alt="A pale blue stitched head with an exposed brain, bones and a toothy grin.">
         <span class="lamp-view" aria-hidden="true"><img src="img/head-lamp.jpg" width="1587" height="1600" alt="The same painting in the dark under a lamp, showing the raised texture of the surface."></span>
       </div>
-      <div class="tools"><button class="tool-btn lamp-btn" id="head-lamp-btn" type="button" aria-pressed="false" aria-controls="head-swap">
-        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 2h6l2 5H3z" fill="currentColor"/><path d="M8 8.5 4.5 15M8 8.5l3.5 6.5" stroke="currentColor" stroke-width="1" fill="none" opacity=".55"/></svg>
-        <span>See it under a lamp</span>
-      </button></div>
     </div>
     <div class="text">
       <h2>Fungus</h2><p>Mixed media and mould on canvas</p><p>36 × 36 in</p><p>2018–2026</p>
       <p class="story">Painted in 2018. Over the years that followed, mould took hold of the canvas and spread across it. Instead of cleaning it off, the mould was left in place, and it is now part of the painting. The mould is real, and under a lamp you can see the texture of the surface.</p>
+      <p class="link-line"><button class="text-link" id="head-lamp-btn" type="button" aria-pressed="false" aria-controls="head-swap">View under lamp light</button></p>
     </div>
   </section>
 
@@ -260,75 +190,17 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
 </div>
 
 <script>
-  // Toggle Fungus between its daylight photo and the lamp-lit one.
+  // Switch Fungus between its daylight photo and the lamp-lit one.
   (function () {
     var btn = document.getElementById('head-lamp-btn');
     var swap = document.getElementById('head-swap');
     var lampView = swap.querySelector('.lamp-view');
-    var label = btn.querySelector('span');
     btn.addEventListener('click', function () {
       var on = !swap.classList.contains('is-lamp');
       swap.classList.toggle('is-lamp', on);
       btn.setAttribute('aria-pressed', String(on));
       lampView.setAttribute('aria-hidden', String(!on));
-      label.textContent = on ? 'Back to daylight' : 'See it under a lamp';
-    });
-  })();
-
-  // Meditate: switch between the painting and the full wall photo, as if seen from across the room.
-  (function () {
-    var btn = document.querySelector('.afar-btn');
-    if (!btn) return;
-    var art = btn.closest('.art');
-    var afar = document.getElementById('meditate-afar');
-    btn.addEventListener('click', function () {
-      var on = afar.hidden;
-      afar.hidden = !on;
-      var wall = art.querySelector('.wall');
-      if (wall) wall.hidden = on;
-      var frameBtn = art.querySelector('.frame-btn');
-      if (frameBtn) frameBtn.hidden = on;
-      btn.setAttribute('aria-pressed', String(on));
-      btn.querySelector('span').textContent = on ? 'Back to the painting' : 'See it on the wall';
-    });
-  })();
-
-  // Give every painting a "See it framed" button that puts it in a dark box frame.
-  (function () {
-    var icon = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">' +
-      '<rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"/>' +
-      '<rect x="5" y="5" width="6" height="6" fill="currentColor" opacity=".55"/></svg>';
-    document.querySelectorAll('.row .art').forEach(function (art) {
-      var target = art.querySelector(':scope > .swap, :scope > img');
-      if (!target) return;
-      var frame = document.createElement('span');
-      frame.className = 'frame';
-      target.before(frame);
-      frame.append(target);
-      var wall = document.createElement('div');
-      wall.className = 'wall';
-      frame.before(wall);
-      wall.append(frame);
-
-      var tools = art.querySelector(':scope > .tools');
-      if (!tools) {
-        tools = document.createElement('div');
-        tools.className = 'tools';
-        art.append(tools);
-      }
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tool-btn frame-btn';
-      btn.setAttribute('aria-pressed', 'false');
-      btn.innerHTML = icon + '<span>See it framed</span>';
-      tools.append(btn);
-
-      btn.addEventListener('click', function () {
-        var on = !art.classList.contains('is-framed');
-        art.classList.toggle('is-framed', on);
-        btn.setAttribute('aria-pressed', String(on));
-        btn.querySelector('span').textContent = on ? 'Remove frame' : 'See it framed';
-      });
+      btn.textContent = on ? 'View in daylight' : 'View under lamp light';
     });
   })();
 </script>
