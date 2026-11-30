@@ -106,9 +106,25 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
     inset 1px 1px 0 rgba(255, 255, 255, 0.2),
     inset -1px -1px 0 rgba(0, 0, 0, 0.45),
     0 0 0 1px rgba(0, 0, 0, 0.35),
-    0 30px 50px -24px var(--shadow);
+    0 14px 24px -10px rgba(0, 0, 0, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.2);
 }
-.art.is-framed .frame img { max-height: calc(82vh - 24px); box-shadow: none; }
+.art.is-framed .frame img { max-height: calc(82vh - 24px - 2 * var(--wall-pad)); box-shadow: none; }
+
+/* Wall behind a framed painting: warm plaster, a soft light from above. Stays light in dark mode, like a real wall. */
+:root { --wall-top: #f3eee6; --wall-bottom: #e2dbcf; --wall-pad: clamp(22px, 5vw, 60px); }
+.wall { position: relative; width: fit-content; max-width: 100%; box-sizing: border-box; padding: 0; transition: padding .35s ease; }
+.wall::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity .35s ease;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(255, 252, 245, 0.85), transparent 72%),
+    linear-gradient(to bottom, var(--wall-top), var(--wall-bottom));
+}
+.wall > * { position: relative; z-index: 1; }
+.art.is-framed .wall { padding: var(--wall-pad); }
+.art.is-framed .wall::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .wall, .wall::before { transition: none; } }
 .art.is-framed .frame > img, .art.is-framed .frame > .swap { box-shadow: 0 0 0 3px var(--frame-gap); }
 @media (prefers-reduced-motion: reduce) { .lamp-view, .frame { transition: none; } }
 
@@ -256,8 +272,8 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
     btn.addEventListener('click', function () {
       var on = afar.hidden;
       afar.hidden = !on;
-      var frame = art.querySelector('.frame');
-      if (frame) frame.hidden = on;
+      var wall = art.querySelector('.wall');
+      if (wall) wall.hidden = on;
       var frameBtn = art.querySelector('.frame-btn');
       if (frameBtn) frameBtn.hidden = on;
       btn.setAttribute('aria-pressed', String(on));
@@ -277,6 +293,10 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
       frame.className = 'frame';
       target.before(frame);
       frame.append(target);
+      var wall = document.createElement('div');
+      wall.className = 'wall';
+      frame.before(wall);
+      wall.append(frame);
 
       var tools = art.querySelector(':scope > .tools');
       if (!tools) {
