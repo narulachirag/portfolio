@@ -131,6 +131,12 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-height: 1.2; margin: 0 0 4px; text-wrap: balance; }
 .text p { margin: 0; max-width: 38ch; color: var(--muted); font-variant-numeric: tabular-nums; }
 .text p.story { margin-top: 12px; }
+/* Red dot: the gallery mark for a painting that is no longer available */
+.text p.sold { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #c8102e; flex: none; }
+.contact { padding-block: 56px 8px; border-top: 1px solid var(--line); font-size: 0.72rem; line-height: 1.6; color: var(--muted); }
+.contact p { margin: 0; }
+.contact a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* Paintings slide in from the left as they enter the viewport (browsers without scroll timelines just show them). */
 @supports (animation-timeline: view()) {
@@ -219,7 +225,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
 
   <section class="row">
     <div class="art"><img src="img/hi.jpg" width="1266" height="1600" alt="A boxy figure with a large patterned eye, outlined in black over blocks of orange, red and blue, with the word HI at the bottom."></div>
-    <div class="text"><h2>Hi</h2><p>Acrylic and pastel on canvas</p><p>20 × 16 in</p><p>2018</p></div>
+    <div class="text"><h2>Hi</h2><p>Acrylic and pastel on canvas</p><p>20 × 16 in</p><p>2018</p><p class="sold"><span class="dot" aria-hidden="true"></span>Not available</p></div>
   </section>
 
   <section class="row">
@@ -239,13 +245,18 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
 
   <section class="row">
     <div class="art"><img src="img/masks.jpg" width="1600" height="1172" alt="Three yellow masks labelled A, B and C on black, with a red strip of small faces on the right."></div>
-    <div class="text"><h2>Chicken Mutton</h2><p>Acrylic and pastel on canvas</p><p>36 × 48 in</p><p>2017</p></div>
+    <div class="text"><h2>Chicken Mutton</h2><p>Acrylic and pastel on canvas</p><p>36 × 48 in</p><p>2017</p><p class="sold"><span class="dot" aria-hidden="true"></span>Not available</p></div>
   </section>
 
   <section class="row">
     <div class="art"><img src="img/sambas.jpg" width="1500" height="1000" alt="A pale blue figure with a stitched head and one big eye on the left, a white hand raised beside an orange shoe shape, on blue, orange and black."></div>
     <div class="text"><h2>The Day I Went to Buy Adidas Sambas but Fell and Broke My Hands Instead</h2><p>Acrylic on canvas</p><p>24 × 36 in</p></div>
   </section>
+
+  <footer class="contact">
+    <p>Prices on enquiry.</p>
+    <p><a href="mailto:chirag.narula@gmail.com?subject=Price%20enquiry">chirag.narula@gmail.com</a></p>
+  </footer>
 </div>
 
 <script>
