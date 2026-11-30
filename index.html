@@ -144,6 +144,9 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
   @media (prefers-reduced-motion: no-preference) {
     .art img { animation: slide-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
     @keyframes slide-in { from { transform: translateX(-14%); opacity: 0.25; } to { transform: none; opacity: 1; } }
+    /* On phones there is no room to slide in from the side, so paintings rise gently into place instead */
+    @keyframes rise-in { from { transform: translateY(32px); opacity: 0.25; } to { transform: none; opacity: 1; } }
+    @media (max-width: 720px) { .art img { animation-name: rise-in; } }
   }
 }
 
