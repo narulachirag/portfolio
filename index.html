@@ -65,7 +65,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .row:last-of-type { border-bottom: 0; }
 
 .art img {
-  display: block; width: auto; height: auto; max-width: 100%; max-height: 82vh;
+  display: block; width: auto; height: auto; max-width: min(100%, 640px); max-height: 60vh;
   box-shadow: 0 24px 48px -28px var(--shadow);
 }
 
@@ -108,7 +108,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
     0 14px 24px -10px rgba(0, 0, 0, 0.45),
     0 2px 4px rgba(0, 0, 0, 0.2);
 }
-.art.is-framed .frame img { max-height: calc(82vh - 24px - 2 * var(--wall-pad)); box-shadow: none; }
+.art.is-framed .frame img { max-height: calc(60vh - 24px - 2 * var(--wall-pad)); box-shadow: none; }
 
 /* Wall behind a framed painting: warm plaster, a soft light from above. Stays light in dark mode, like a real wall. */
 :root { --wall-top: #f3eee6; --wall-bottom: #e2dbcf; --wall-pad: clamp(22px, 5vw, 60px); }
@@ -145,7 +145,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
 
 @media (max-width: 720px) {
   .row { grid-template-columns: 1fr; gap: 14px; }
-  .art img { max-height: none; }
+  .art img { max-height: 62vh; max-width: 88%; }
 }
 </style>
 </head>
