@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A portfolio of paintings.">
+<title>Chirag Narula Paintings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Inter:wght@400;500&amp;display=swap">
+<style>
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; }
+img { max-width: 100%; }
+
+/* Layout: one long scroll. Each painting sits large on the left and slides in; name, medium and year sit small at its bottom-right. */
+:root {
+  --bg: #f3f4f6;
+  --fg: #16181d;
+  --muted: #5e6470;
+  --line: #dde0e6;
+  --accent: #2b3fd6;
+  --shadow: rgba(20, 24, 40, 0.35);
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121418; --fg: #eceef2; --muted: #9aa1ad; --line: #2a2e36; --accent: #8c9bff; --shadow: rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121418; --fg: #eceef2; --muted: #9aa1ad; --line: #2a2e36; --accent: #8c9bff; --shadow: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.intro { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.intro { display: grid; gap: 10px; padding-bottom: 40px; }
+.intro h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.01em; }
+.intro p { margin: 0; max-width: 56ch; font-size: 0.95rem; color: var(--fg); }
+.intro p.count { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
+/* Intro: the drawing on the left, the words at its bottom-right, like the paintings below */
+.intro { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: end; }
+.intro-photo { display: block; width: 100%; height: auto; max-width: 300px; box-shadow: 0 24px 48px -28px var(--shadow); }
+.intro-text { display: grid; gap: 10px; min-width: 0; }
+@media (max-width: 720px) {
+  .intro { grid-template-columns: 1fr; gap: 20px; }
+  .intro-photo { max-width: 220px; }
+}
+
+.row {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px);
+  align-items: end; padding-block: clamp(48px, 10vh, 110px);
+  border-bottom: 1px solid var(--line);
+}
+.row:last-of-type { border-bottom: 0; }
+
+.art img {
+  display: block; width: auto; height: auto; max-width: 100%; max-height: 82vh;
+  box-shadow: 0 24px 48px -28px var(--shadow);
+}
+
+/* Two views of one painting: daylight, and the lamp-lit photo layered on top */
+.swap { position: relative; width: fit-content; max-width: 100%; }
+.lamp-view { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.lamp-view img { width: 100%; height: 100%; max-height: none; object-fit: cover; box-shadow: none; }
+.swap.is-lamp .lamp-view { opacity: 1; }
+.lamp-btn {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+  padding: 4px 8px 4px 6px; border: 1px solid var(--line); border-radius: 999px;
+  background: transparent; color: var(--muted); font: inherit; font-size: 0.66rem; cursor: pointer;
+}
+.lamp-btn:hover { color: var(--fg); border-color: var(--muted); }
+.lamp-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lamp-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .lamp-view { transition: none; } }
+
+.text { font-size: 0.72rem; line-height: 1.55; min-width: 0; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-height: 1.2; margin: 0 0 4px; text-wrap: balance; }
+.text p { margin: 0; max-width: 38ch; color: var(--muted); font-variant-numeric: tabular-nums; }
+.text p.story { margin-top: 12px; }
+
+/* Paintings slide in from the left as they enter the viewport (browsers without scroll timelines just show them). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .art img { animation: slide-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes slide-in { from { transform: translateX(-14%); opacity: 0.25; } to { transform: none; opacity: 1; } }
+  }
+}
+
+@media (max-width: 720px) {
+  .row { grid-template-columns: 1fr; gap: 14px; }
+  .art img { max-height: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="intro">
+    <img class="intro-photo" src="img/intro.jpg" width="1125" height="1910" alt="A blue pen drawing on paper napkin of a bald, wide-eyed figure with a tear down one cheek and a ribcage drawn like a fishbone.">
+    <div class="intro-text">
+    <h1>Chirag Narula</h1>
+    <p>Chirag studied design at NID, India. He sees life as absurd and paints it that way, with humour and without romanticism or irony.</p>
+    </div>
+  </header>
+
+  <section class="row">
+    <div class="art"><img src="img/ant.jpg" width="1600" height="1187" alt="A large black ant outlined in white on a deep blue ground, with green triangles on its body."></div>
+    <div class="text"><h2>Ant</h2><p>Acrylic and pastel on canvas</p><p>36 × 48 in</p><p>2026</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/circles.jpg" width="1303" height="1600" alt="Stacked yellow and red circles above a textured silver half-moon on a dark ground."></div>
+    <div class="text"><h2>Meditate</h2><p>Acrylic, oil and aluminium foil on canvas</p><p>36 × 30 in</p><p>2026</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/faces.jpg" width="1185" height="1600" alt="A tall standing figure with ring earrings beside three outlined faces, in yellow, white and blue on a salmon pink ground."></div>
+    <div class="text"><h2>Aunty ke sir main khatmal</h2><p>Acrylic on canvas</p><p>16 × 12 in</p><p>2026</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/creature.jpg" width="1600" height="995" alt="A mint green creature with a ribbed body and orange outline, standing on four legs and facing right, with a pink crown, on a dark blue ground."></div>
+    <div class="text"><h2>Untitled</h2><p>Acrylic on canvas</p><p>24 × 36 in</p><p>2026</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art">
+      <div class="swap" id="head-swap">
+        <img src="img/head.jpg" width="1582" height="1600" alt="A pale blue stitched head with an exposed brain, bones and a toothy grin.">
+        <span class="lamp-view" aria-hidden="true"><img src="img/head-lamp.jpg" width="1587" height="1600" alt="The same painting in the dark under a lamp, showing the raised texture of the surface."></span>
+      </div>
+      <button class="lamp-btn" id="head-lamp-btn" type="button" aria-pressed="false" aria-controls="head-swap">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 2h6l2 5H3z" fill="currentColor"/><path d="M8 8.5 4.5 15M8 8.5l3.5 6.5" stroke="currentColor" stroke-width="1" fill="none" opacity=".55"/></svg>
+        <span>See it under a lamp</span>
+      </button>
+    </div>
+    <div class="text">
+      <h2>Fungus</h2><p>Mixed media and mould on canvas</p><p>36 × 36 in</p><p>2018–2026</p>
+      <p class="story">Painted in 2018. Over the years that followed, mould took hold of the canvas and spread across it. Instead of cleaning it off, the mould was left in place, and it is now part of the painting. The mould is real, and under a lamp you can see the texture of the surface.</p>
+    </div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/legs.jpg" width="1600" height="1268" alt="Red spotted legs stepping onto green ground beside a black field with a chalked alphabet and a noughts and crosses grid."></div>
+    <div class="text"><h2>Class IX B</h2><p>Acrylic and pastel on canvas</p><p>24 × 30 in</p><p>2018–2026</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/bones.jpg" width="1216" height="1600" alt="A raised white skeletal hand and arm on black, beside a pink and gold hand with red claws reaching up from below."></div>
+    <div class="text"><h2>Hands</h2><p>Acrylic on canvas</p><p>18 × 14 in</p><p>2018–2026</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/bighead.jpg" width="1593" height="1600" alt="A yellow head with a huge red grinning mouth on a black ground, with the words Big Head No Brain."></div>
+    <div class="text"><h2>Big Head No Brain</h2><p>Mixed media on canvas</p><p>36 × 36 in</p><p>2018</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/hi.jpg" width="1266" height="1600" alt="A boxy figure with a large patterned eye, outlined in black over blocks of orange, red and blue, with the word HI at the bottom."></div>
+    <div class="text"><h2>Hi</h2><p>Acrylic and pastel on canvas</p><p>20 × 16 in</p><p>2018</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/eyes.jpg" width="1004" height="1600" alt="A tall dark figure with jagged teeth and outstretched arms on a yellow and blue ground, with the word EYES written down the side."></div>
+    <div class="text"><h2>Two Face</h2><p>Acrylic and pastel on canvas</p><p>36 × 24 in</p><p>2018</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/openmind.jpg" width="1588" height="1600" alt="A yellow skull-like face on red, with mushrooms growing from black hair, labelled open mind, long vision, healthy gums and strong bones."></div>
+    <div class="text"><h2>Untitled</h2><p>Mixed media on canvas</p><p>36 × 36 in</p><p>2018</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/abstract.jpg" width="1084" height="1600" alt="A bouquet of white petal shapes on dark stems, over patches of purple, red and ochre."></div>
+    <div class="text"><h2>Flower Bouquet</h2><p>Acrylic on canvas</p><p>36 × 24 in</p><p>2018</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/masks.jpg" width="1600" height="1172" alt="Three yellow masks labelled A, B and C on black, with a red strip of small faces on the right."></div>
+    <div class="text"><h2>Chicken Mutton</h2><p>Acrylic and pastel on canvas</p><p>36 × 48 in</p><p>2017</p></div>
+  </section>
+
+  <section class="row">
+    <div class="art"><img src="img/sambas.jpg" width="1338" height="1038" alt="A pale blue figure with a stitched head and one big eye on the left, a white hand raised beside an orange shoe shape, on blue, orange and black."></div>
+    <div class="text"><h2>The Day I Went to Buy Adidas Sambas but Fell and Broke My Hands Instead</h2><p>Acrylic on canvas</p><p>24 × 36 in</p></div>
+  </section>
+</div>
+
+<script>
+  // Toggle Fungus between its daylight photo and the lamp-lit one.
+  (function () {
+    var btn = document.getElementById('head-lamp-btn');
+    var swap = document.getElementById('head-swap');
+    var lampView = swap.querySelector('.lamp-view');
+    var label = btn.querySelector('span');
+    btn.addEventListener('click', function () {
+      var on = !swap.classList.contains('is-lamp');
+      swap.classList.toggle('is-lamp', on);
+      btn.setAttribute('aria-pressed', String(on));
+      lampView.setAttribute('aria-hidden', String(!on));
+      label.textContent = on ? 'Back to daylight' : 'See it under a lamp';
+    });
+  })();
+</script>
+</body>
+</html>
