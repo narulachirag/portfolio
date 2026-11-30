@@ -55,14 +55,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .intro h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.01em; }
 .intro p { margin: 0; max-width: 56ch; font-size: 0.95rem; color: var(--fg); }
 .intro p.count { font-size: 0.72rem; color: var(--muted); margin-top: 6px; }
-/* Intro: the drawing on the left, the words at its bottom-right, like the paintings below */
-.intro { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: end; }
-.intro-photo { display: block; width: 100%; height: auto; max-width: 300px; box-shadow: 0 24px 48px -28px var(--shadow); }
 .intro-text { display: grid; gap: 10px; min-width: 0; }
-@media (max-width: 720px) {
-  .intro { grid-template-columns: 1fr; gap: 20px; }
-  .intro-photo { max-width: 220px; }
-}
 
 .row {
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px);
@@ -160,7 +153,6 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
 
 <div class="wrap">
   <header class="intro">
-    <img class="intro-photo" src="img/intro.jpg" width="1125" height="1910" alt="A blue pen drawing on paper napkin of a bald, wide-eyed figure with a tear down one cheek and a ribcage drawn like a fishbone.">
     <div class="intro-text">
     <h1>Chirag Narula</h1>
     <p>Chirag studied design at NID, India. He sees life as absurd and paints it that way, with humour and without romanticism or irony.</p>
