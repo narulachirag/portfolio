@@ -88,24 +88,28 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .tool-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tool-btn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 
-/* Frame preview: a dark box frame with a small shadow gap around the canvas, like a floater frame */
-:root { --frame: #1c1b1a; --frame-gap: #0b0b0b; --frame-edge: #3b3936; }
+/* Frame preview: a thin walnut floater frame with a small shadow gap around the canvas */
+:root { --frame: #4e301b; --frame-gap: #120d09; --wood-light: #74492b; --wood-mid: #4e301b; --wood-dark: #3a2213; }
 .frame {
   display: block; width: fit-content; max-width: 100%; box-sizing: border-box;
   border: 0 solid var(--frame); padding: 0;
   transition: border-width .35s ease, padding .35s ease, background-color .35s ease;
 }
 .art.is-framed .frame {
-  border-width: clamp(12px, 2.2vw, 22px);
-  padding: clamp(5px, 0.9vw, 10px);
-  background: var(--frame-gap);
+  /* Wood shows for the padding minus the 3px shadow gap: about 6 to 9px */
+  padding: clamp(9px, 1.1vw, 12px);
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px, rgba(255, 255, 255, 0.05) 3px 4px, transparent 4px 7px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 11px),
+    linear-gradient(135deg, var(--wood-light), var(--wood-mid) 50%, var(--wood-dark));
   box-shadow:
-    inset 0 0 0 1px var(--frame-edge),
-    inset 0 8px 16px rgba(0, 0, 0, 0.6),
-    0 0 0 1px var(--frame-edge),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(0, 0, 0, 0.35),
     0 30px 50px -24px var(--shadow);
 }
-.art.is-framed .frame img { max-height: calc(82vh - 64px); box-shadow: none; }
+.art.is-framed .frame img { max-height: calc(82vh - 24px); box-shadow: none; }
+.art.is-framed .frame > img, .art.is-framed .frame > .swap { box-shadow: 0 0 0 3px var(--frame-gap); }
 @media (prefers-reduced-motion: reduce) { .lamp-view, .frame { transition: none; } }
 
 .text { font-size: 0.72rem; line-height: 1.55; min-width: 0; }
@@ -222,7 +226,7 @@ h2 { font-family: var(--display); font-weight: 500; font-size: 0.9rem; line-heig
   </section>
 
   <section class="row">
-    <div class="art"><img src="img/sambas.jpg" width="1338" height="1038" alt="A pale blue figure with a stitched head and one big eye on the left, a white hand raised beside an orange shoe shape, on blue, orange and black."></div>
+    <div class="art"><img src="img/sambas.jpg" width="1500" height="1000" alt="A pale blue figure with a stitched head and one big eye on the left, a white hand raised beside an orange shoe shape, on blue, orange and black."></div>
     <div class="text"><h2>The Day I Went to Buy Adidas Sambas but Fell and Broke My Hands Instead</h2><p>Acrylic on canvas</p><p>24 × 36 in</p></div>
   </section>
 </div>
